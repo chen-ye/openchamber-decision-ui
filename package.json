@@ -18,7 +18,7 @@
     },
     "id": "decision-ui",
     "name": "Decision UI",
-    "icon": "icon.svg",
+    "icon": "flow-chart",
     "contributes": {
       "capabilities": [
         "prompt"
@@ -26,7 +26,7 @@
       "panel": {
         "id": "decision-ui-studio",
         "name": "Decision UI",
-        "icon": "icon.svg",
+        "icon": "flow-chart",
         "entry": "panel/index.html",
         "mobile": true
       },
@@ -71,7 +71,7 @@
         {
           "id": "visualize-message",
           "label": "Visualize with Decisions",
-          "icon": "icon.svg",
+          "icon": "bar-chart-2",
           "where": "message",
           "roles": [
             "assistant",
@@ -82,7 +82,7 @@
         {
           "id": "compile-selection",
           "label": "Compile to UI block",
-          "icon": "icon.svg",
+          "icon": "flow-chart",
           "where": "selection",
           "display": "both",
           "mode": "open"
