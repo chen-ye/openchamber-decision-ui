@@ -114,8 +114,39 @@ export function discoverHeadlessChromeBinary(): string | null {
   const envBin = process.env.DECISION_UI_CHROME_BIN?.trim();
   if (envBin && fs.existsSync(envBin)) return envBin;
 
-  const pwCache = path.join(os.homedir(), '.cache', 'ms-playwright');
-  if (fs.existsSync(pwCache)) {
+  const pwCaches =
+    process.platform === 'darwin'
+      ? [
+          path.join(os.homedir(), 'Library', 'Caches', 'ms-playwright'),
+          path.join(os.homedir(), '.cache', 'ms-playwright'),
+        ]
+      : [path.join(os.homedir(), '.cache', 'ms-playwright')];
+
+  const shellSubdirs = [
+    'chrome-headless-shell-mac-arm64',
+    'chrome-headless-shell-mac-x64',
+    'chrome-headless-shell-linux64',
+  ];
+  const fullCandidates = [
+    [
+      'chrome-mac-arm64',
+      'Google Chrome for Testing.app',
+      'Contents',
+      'MacOS',
+      'Google Chrome for Testing',
+    ],
+    [
+      'chrome-mac-x64',
+      'Google Chrome for Testing.app',
+      'Contents',
+      'MacOS',
+      'Google Chrome for Testing',
+    ],
+    ['chrome-linux64', 'chrome'],
+  ];
+
+  for (const pwCache of pwCaches) {
+    if (!fs.existsSync(pwCache)) continue;
     try {
       const entries = fs
         .readdirSync(pwCache)
@@ -123,13 +154,10 @@ export function discoverHeadlessChromeBinary(): string | null {
         .sort()
         .reverse();
       for (const dir of entries) {
-        const candidate = path.join(
-          pwCache,
-          dir,
-          'chrome-headless-shell-linux64',
-          'chrome-headless-shell',
-        );
-        if (fs.existsSync(candidate)) return candidate;
+        for (const sub of shellSubdirs) {
+          const candidate = path.join(pwCache, dir, sub, 'chrome-headless-shell');
+          if (fs.existsSync(candidate)) return candidate;
+        }
       }
       const fullEntries = fs
         .readdirSync(pwCache)
@@ -137,8 +165,10 @@ export function discoverHeadlessChromeBinary(): string | null {
         .sort()
         .reverse();
       for (const dir of fullEntries) {
-        const candidate = path.join(pwCache, dir, 'chrome-linux64', 'chrome');
-        if (fs.existsSync(candidate)) return candidate;
+        for (const parts of fullCandidates) {
+          const candidate = path.join(pwCache, dir, ...parts);
+          if (fs.existsSync(candidate)) return candidate;
+        }
       }
     } catch {
       // Ignore fs scan errors
@@ -146,6 +176,8 @@ export function discoverHeadlessChromeBinary(): string | null {
   }
 
   const systemCandidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
     '/opt/google/chrome/chrome',
     '/usr/bin/google-chrome',
     '/usr/bin/chromium',

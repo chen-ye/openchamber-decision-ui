@@ -61,6 +61,7 @@ function installGuestScrollbarActivity(doc) {
 }
 var GUEST_SCROLLBAR_SCRIPT = `(${installGuestScrollbarActivity.toString()})(document);`;
 // node_modules/@openchamber/sdk/dist/manifest.js
+var GUEST_PROVIDER_LOGO_BYTES_MAX = 1024 * 1024;
 var TRACKER_URL_TOKENS = ["{id}", "{segment}", "{segments+}"];
 var TRACKER_URL_TOKEN_SET = new Set(TRACKER_URL_TOKENS);
 // node_modules/@openchamber/sdk/dist/session-events.js
@@ -200,7 +201,12 @@ var createServiceHost = ({ env }) => {
     setInstructions: (directory, text) => call("instructions.set", { directory, text }),
     emit: (topic, data) => call("panels.emit", { topic, data }),
     readSettings: () => call("settings.read", {}).then(({ settings }) => settings),
-    needsConfiguration: (message) => call("status.set", { needsConfiguration: message })
+    needsConfiguration: (message) => call("status.set", { needsConfiguration: message }),
+    setMark: (target, mark) => call("marks.set", { target, mark }),
+    providerAccounts: {
+      list: () => call("providerAccounts.list", {}).then(({ providers }) => providers),
+      activate: (input) => call("providerAccounts.activate", input)
+    }
   };
 };
 // node_modules/@openchamber/sdk/dist/file-editor.js
@@ -253,7 +259,9 @@ var HOST_PUSH_TYPES = new Set([
   "file-open",
   "file-snapshot",
   "file-saved",
-  "generate-late"
+  "generate-late",
+  "microphone-audio",
+  "microphone-ended"
 ]);
 // node_modules/@openchamber/sdk/dist/service-providers.js
 var BROWSER_CONTROL_ACTIONS = [
@@ -3142,24 +3150,57 @@ function discoverHeadlessChromeBinary() {
   const envBin = process.env.DECISION_UI_CHROME_BIN?.trim();
   if (envBin && fs2.existsSync(envBin))
     return envBin;
-  const pwCache = path2.join(os2.homedir(), ".cache", "ms-playwright");
-  if (fs2.existsSync(pwCache)) {
+  const pwCaches = process.platform === "darwin" ? [
+    path2.join(os2.homedir(), "Library", "Caches", "ms-playwright"),
+    path2.join(os2.homedir(), ".cache", "ms-playwright")
+  ] : [path2.join(os2.homedir(), ".cache", "ms-playwright")];
+  const shellSubdirs = [
+    "chrome-headless-shell-mac-arm64",
+    "chrome-headless-shell-mac-x64",
+    "chrome-headless-shell-linux64"
+  ];
+  const fullCandidates = [
+    [
+      "chrome-mac-arm64",
+      "Google Chrome for Testing.app",
+      "Contents",
+      "MacOS",
+      "Google Chrome for Testing"
+    ],
+    [
+      "chrome-mac-x64",
+      "Google Chrome for Testing.app",
+      "Contents",
+      "MacOS",
+      "Google Chrome for Testing"
+    ],
+    ["chrome-linux64", "chrome"]
+  ];
+  for (const pwCache of pwCaches) {
+    if (!fs2.existsSync(pwCache))
+      continue;
     try {
       const entries = fs2.readdirSync(pwCache).filter((name) => name.startsWith("chromium_headless_shell-")).sort().reverse();
       for (const dir of entries) {
-        const candidate = path2.join(pwCache, dir, "chrome-headless-shell-linux64", "chrome-headless-shell");
-        if (fs2.existsSync(candidate))
-          return candidate;
+        for (const sub of shellSubdirs) {
+          const candidate = path2.join(pwCache, dir, sub, "chrome-headless-shell");
+          if (fs2.existsSync(candidate))
+            return candidate;
+        }
       }
       const fullEntries = fs2.readdirSync(pwCache).filter((name) => name.startsWith("chromium-")).sort().reverse();
       for (const dir of fullEntries) {
-        const candidate = path2.join(pwCache, dir, "chrome-linux64", "chrome");
-        if (fs2.existsSync(candidate))
-          return candidate;
+        for (const parts of fullCandidates) {
+          const candidate = path2.join(pwCache, dir, ...parts);
+          if (fs2.existsSync(candidate))
+            return candidate;
+        }
       }
     } catch {}
   }
   const systemCandidates = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
     "/opt/google/chrome/chrome",
     "/usr/bin/google-chrome",
     "/usr/bin/chromium",
