@@ -22,7 +22,7 @@ Settings are stored in `~/.config/openchamber/decision-ui.json` (override the fi
 | Key | Default | What it controls |
 |---|---|---|
 | `bridgeUrl` | `http://127.0.0.1:4006` | Local Gemini Decisions Bridge URL |
-| `model` | `gemini-decision-1` | Decision model ID |
+| `model` | `gemini-decision-2` | Decision model ID |
 | `surfaceRouterEnabled` | `true` | Evaluate each user turn and add a surface hint when visual/interactive UI helps |
 | `renderGateEnabled` | `true` | Run `openui-lang` AST checks and render policy advisories after `openchamber_render` and `question` |
 | `visualCriticEnabled` | `true` | Capture 360px/720px screenshots of HTML renders and score mobile fit, clipping, and contrast |
@@ -35,7 +35,7 @@ Settings are stored in `~/.config/openchamber/decision-ui.json` (override the fi
 
 ### Decision UI panel
 
-- **Header**: Shows the bridge status badge (`gemini-decision-1 · :4006` or `Bridge offline`) and **Refresh**.
+- **Header**: Shows the bridge status badge (`gemini-decision-2 · :4006` or `Bridge offline`) and **Refresh**.
 - **Stitch Compiler tab**: Choose a sample dataset or paste prose, CLI output, checklists, Markdown tables, CSV, or JSON; apply quick-edit chips (**Verbatim**, **Ranked Bar**, **Whole Share**, **Line Trend**, **Progress Bars**, **Hide Table**) or a custom edit instruction; click **Compile UI Block** (or **Evaluate & Render**); and use **Copy Fence** or **Insert in Chat** to place the resulting `openui-lang` block into the composer.
 - **Critic & Gate tab**: Select an inspection preset or paste HTML or `openui-lang` source, then click **Audit & Capture 360px / 720px** to view AST/policy findings, overflow diagnostics, and 360px mobile and 720px desktop screenshots.
 - **Live Status tab**: View counts for **Surface Routes**, **Tail Nudges**, **Stitch Compiles**, and **Gate / Critic**, toggle the four guards and detectors on or off, and review recent decision events.
@@ -47,13 +47,13 @@ Settings are stored in `~/.config/openchamber/decision-ui.json` (override the fi
 
 ### Inline `AutoVisual(content, intent)` block
 
-Agents can emit `AutoVisual(content, intent)` inside a ```` ```openui-lang ```` fence. Decision UI evaluates the content via `gemini-decision-1` and renders a chart (with hero stats and optional detail table), a key-value/gauge grid, a step flow, or formatted Markdown verbatim—with inline pills (**Verbatim**, **Bar**, **Share**, **Line**, **Progress**, **Stats/KV**, **Steps**) to switch views in place.
+Agents can emit `AutoVisual(content, intent)` inside a ```` ```openui-lang ```` fence. Decision UI evaluates the content via `gemini-decision-2` and renders a chart (with hero stats and optional detail table), a key-value/gauge grid, a step flow, or formatted Markdown verbatim—with inline pills (**Verbatim**, **Bar**, **Share**, **Line**, **Progress**, **Stats/KV**, **Steps**) to switch views in place.
 
 ### Work Status panel
 
 The **Decision UI** section in Work Status shows:
 
-- **Decisions Bridge**: `gemini-decision-1 (:4006)` or `offline (:4006)`
+- **Decisions Bridge**: `gemini-decision-2 (:4006)` or `offline (:4006)`
 - **Surface Router**: Turned/nudged counts with a **Pause** / **Enable** button
 - **Stitch Compiler**: Compiled block count
 - **Render Gate & Critic**: Check/advisory counts with a **Critic On** / **Critic Off** button

@@ -1,7 +1,7 @@
 {
   "name": "decision-ui",
   "version": "1.0.0",
-  "description": "Gemini Decisions API (gemini-decision-1) control plane, Stitch-style openui-lang compiler, hybrid AST/policy render gate, and 360px/720px multimodal visual critic for OpenChamber",
+  "description": "Gemini Decisions API (gemini-decision-2) control plane, Stitch-style openui-lang compiler, hybrid AST/policy render gate, and 360px/720px multimodal visual critic for OpenChamber",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -58,7 +58,7 @@
       "blocks": [
         {
           "name": "AutoVisual",
-          "description": "Pass output/data; Gemini Decision 1 renders an inline chart/stats/steps or keeps it verbatim",
+          "description": "Pass output/data; Gemini Decision 2 renders an inline chart/stats/steps or keeps it verbatim",
           "args": [
             "content",
             "intent"

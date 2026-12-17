@@ -105,7 +105,7 @@ const ARCHETYPE_HINTS: Readonly<Record<UiVisualArchetype, string>> = {
 
 const SURFACE_DIRECTIVES: Readonly<Record<Exclude<UiSurfaceChoice, 'plain_reply'>, string>> = {
   reply_ui_block:
-    'Render quantitative comparisons, metrics, or multi-stage structure in a fenced ```openui-lang block (`root = Stack([...])`). You can either stream raw output/tables/metrics/steps directly into `AutoVisual(content, intent)` (which uses Gemini Decision 1 to draw an inline visual or keep text verbatim) or compose explicit `BarChart`/`LineChart`/`Steps`/`Stat`/`Table` nodes.',
+    'Render quantitative comparisons, metrics, or multi-stage structure in a fenced ```openui-lang block (`root = Stack([...])`). You can either stream raw output/tables/metrics/steps directly into `AutoVisual(content, intent)` (which uses Gemini Decision 2 to draw an inline visual or keep text verbatim) or compose explicit `BarChart`/`LineChart`/`Steps`/`Stat`/`Table` nodes.',
   reply_decision_cards:
     'Present multi-item decisions as an inline ```openui-lang block with stacked `Card`s (`root = Stack([...])`), short 1-2 word titles/Badges, and adjacent `Button(label, variant, cardTitle)` controls.',
   render_ui_await:

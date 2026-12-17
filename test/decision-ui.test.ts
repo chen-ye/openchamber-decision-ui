@@ -27,9 +27,9 @@ describe('1. Deterministic openui-lang AST, Mobile & Tufte Linter', () => {
       's1 = Stat("E2E Latency", "180 ms", "-40%", "success")',
       's2 = Stat("Output Cost", "$0", "0 tok", "info")',
       'flow = Steps([{title: "Prefill", status: "done"}, {title: "Compile", status: "current"}], "column")',
-      'chart = BarChart(["Decision 1", "Flash Lite"], [ser], "ms")',
+      'chart = BarChart(["Decision 2", "Flash Lite"], [ser], "ms")',
       'ser = Series("Latency", [85, 410])',
-      'tbl = Table(["Model", "Latency (ms)"], [["Decision 1", 85], ["Flash Lite", 410]])',
+      'tbl = Table(["Model", "Latency (ms)"], [["Decision 2", 85], ["Flash Lite", 410]])',
     ].join('\n');
 
     const report = lintOpenUiSource(cleanSource);
@@ -58,7 +58,7 @@ describe('1. Deterministic openui-lang AST, Mobile & Tufte Linter', () => {
 describe('2. Live Gemini Decisions Bridge (:4006) End-to-End Integration', () => {
   const client = createDecisionBridgeClient({
     bridgeUrl: 'http://127.0.0.1:4006',
-    model: 'gemini-decision-1',
+    model: 'gemini-decision-2',
     timeoutMs: 8000,
   });
 
@@ -341,7 +341,7 @@ describe('2. Live Gemini Decisions Bridge (:4006) End-to-End Integration', () =>
     const compileOut = await registeredTool!.execute(
       {
         data: JSON.stringify([
-          { tier: 'Decision 1', ms: 85 },
+          { tier: 'Decision 2', ms: 85 },
           { tier: 'Flash Lite', ms: 410 },
         ]),
       },

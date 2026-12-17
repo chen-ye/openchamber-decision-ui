@@ -105,7 +105,7 @@ export interface DecisionBridgeClient {
 export function createDecisionBridgeClient(options: DecisionClientOptions): DecisionBridgeClient {
   const fetchFn = options.fetchImpl ?? fetch;
   const base = options.bridgeUrl.replace(/\/+$/, '');
-  const model = options.model ?? 'gemini-decision-1';
+  const model = options.model ?? 'gemini-decision-2';
   const defaultTimeoutMs = options.timeoutMs ?? 3500;
   const usesSystemOnePath = base.endsWith('/systemone');
 

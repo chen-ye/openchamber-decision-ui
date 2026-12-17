@@ -93,7 +93,7 @@ export interface DecisionUiConfig {
 
 export const DEFAULT_DECISION_UI_CONFIG: DecisionUiConfig = {
   bridgeUrl: 'http://127.0.0.1:4006',
-  model: 'gemini-decision-1',
+  model: 'gemini-decision-2',
   loopbackPort: 4007,
   surfaceRouterEnabled: true,
   renderGateEnabled: true,

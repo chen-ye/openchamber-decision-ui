@@ -193,7 +193,7 @@ export default {
       tools.add({
         name: 'decision_ui_compile',
         description:
-          'Evaluate arbitrary output (prose, CLI output, bullet metrics, checklists/steps, KV status dumps, CSV, JSON, or Markdown tables) via Gemini Decision 1 with zero output tokens: decides whether to compile into an `openui-lang` visual (`chart`, `stats_kv`, `steps_flow`) or repeat `verbatim`. Note: for inline single-step rendering inside your reply, prefer writing `AutoVisual(content, intent)` directly inside a ```openui-lang fence.',
+          'Evaluate arbitrary output (prose, CLI output, bullet metrics, checklists/steps, KV status dumps, CSV, JSON, or Markdown tables) via Gemini Decision 2 with zero output tokens: decides whether to compile into an `openui-lang` visual (`chart`, `stats_kv`, `steps_flow`) or repeat `verbatim`. Note: for inline single-step rendering inside your reply, prefer writing `AutoVisual(content, intent)` directly inside a ```openui-lang fence.',
         options: { codemode: false },
         input: {
           type: 'object',

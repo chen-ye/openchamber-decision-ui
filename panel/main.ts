@@ -29,7 +29,7 @@ const COMPILER_SAMPLES = [
       '### Inference Tier Comparison',
       '| Tier | Median Latency | Cost per 1M | Calibration ECE |',
       '| --- | --- | --- | --- |',
-      '| gemini-decision-1 | 85 ms | $0.10 | 0.018 |',
+      '| gemini-decision-2 | 85 ms | $0.10 | 0.018 |',
       '| gemini-3.5-flash-lite | 410 ms | $0.48 | 0.054 |',
       '| gemini-3.8-flash | 920 ms | $1.25 | 0.041 |',
       '| torchcast-decision-4b | 62 ms | $0.00 | 0.039 |',
@@ -504,7 +504,7 @@ function buildCriticTab(container: HTMLElement): void {
   const card = el('div', 'du-surface');
   const titleStack = el('div', 'du-section-title-stack');
   titleStack.appendChild(el('div', 'du-section-title', 'Render Gate & 360px/720px Visual Critic'));
-  titleStack.appendChild(el('div', 'du-muted', 'Static AST lints + multimodal Gemini Decision 1'));
+  titleStack.appendChild(el('div', 'du-muted', 'Static AST lints + multimodal Gemini Decision 2'));
   card.appendChild(titleStack);
 
   const sampleWrap = el('div');

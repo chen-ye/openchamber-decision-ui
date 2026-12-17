@@ -593,7 +593,7 @@ function sanitizeChoiceKey(rawKey, fallbackIndex) {
 function createDecisionBridgeClient(options) {
   const fetchFn = options.fetchImpl ?? fetch;
   const base = options.bridgeUrl.replace(/\/+$/, "");
-  const model = options.model ?? "gemini-decision-1";
+  const model = options.model ?? "gemini-decision-2";
   const defaultTimeoutMs = options.timeoutMs ?? 3500;
   const usesSystemOnePath = base.endsWith("/systemone");
   return {
@@ -2553,7 +2553,7 @@ var ARCHETYPE_HINTS = {
   custom_html: "Use `openchamber_render` with `html` for visual mockups/drawings only (never for charts or tables)."
 };
 var SURFACE_DIRECTIVES = {
-  reply_ui_block: "Render quantitative comparisons, metrics, or multi-stage structure in a fenced ```openui-lang block (`root = Stack([...])`). You can either stream raw output/tables/metrics/steps directly into `AutoVisual(content, intent)` (which uses Gemini Decision 1 to draw an inline visual or keep text verbatim) or compose explicit `BarChart`/`LineChart`/`Steps`/`Stat`/`Table` nodes.",
+  reply_ui_block: "Render quantitative comparisons, metrics, or multi-stage structure in a fenced ```openui-lang block (`root = Stack([...])`). You can either stream raw output/tables/metrics/steps directly into `AutoVisual(content, intent)` (which uses Gemini Decision 2 to draw an inline visual or keep text verbatim) or compose explicit `BarChart`/`LineChart`/`Steps`/`Stat`/`Table` nodes.",
   reply_decision_cards: "Present multi-item decisions as an inline ```openui-lang block with stacked `Card`s (`root = Stack([...])`), short 1-2 word titles/Badges, and adjacent `Button(label, variant, cardTitle)` controls.",
   render_ui_await: "If asking the user to choose scope, architecture, or trade-offs, call `openchamber_render` with `ui` (`openui-lang`) and `awaitAnswer: true` (never `question`) so the user can attach conditions in `data.note`.",
   render_html_mockup: "Use `openchamber_render` with `html` for the visual interface mockup or custom SVG drawing, leaving `html`/`body` backgroundless unless mocking up a standalone themed app.",
@@ -2692,7 +2692,7 @@ import path from "node:path";
 // src/core/types.ts
 var DEFAULT_DECISION_UI_CONFIG = {
   bridgeUrl: "http://127.0.0.1:4006",
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   loopbackPort: 4007,
   surfaceRouterEnabled: true,
   renderGateEnabled: true,
@@ -2828,7 +2828,7 @@ var src_default = {
     await ctx.tool.transform((tools) => {
       tools.add({
         name: "decision_ui_compile",
-        description: "Evaluate arbitrary output (prose, CLI output, bullet metrics, checklists/steps, KV status dumps, CSV, JSON, or Markdown tables) via Gemini Decision 1 with zero output tokens: decides whether to compile into an `openui-lang` visual (`chart`, `stats_kv`, `steps_flow`) or repeat `verbatim`. Note: for inline single-step rendering inside your reply, prefer writing `AutoVisual(content, intent)` directly inside a ```openui-lang fence.",
+        description: "Evaluate arbitrary output (prose, CLI output, bullet metrics, checklists/steps, KV status dumps, CSV, JSON, or Markdown tables) via Gemini Decision 2 with zero output tokens: decides whether to compile into an `openui-lang` visual (`chart`, `stats_kv`, `steps_flow`) or repeat `verbatim`. Note: for inline single-step rendering inside your reply, prefer writing `AutoVisual(content, intent)` directly inside a ```openui-lang fence.",
         options: { codemode: false },
         input: {
           type: "object",
